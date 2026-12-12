@@ -1,6 +1,6 @@
 const hamburger = document.getElementById("hamburger");
 const menu = document.getElementById("menu");
-const overlay = document.getElementById("overlay");
+const sfondoMenu = document.getElementById("sfondoMenu");
 
 function openMenu() {
   menu.classList.add("open");
@@ -20,7 +20,7 @@ hamburger.addEventListener("click", () => {
 
 overlay.addEventListener("click", closeMenu);
 document
-  .querySelectorAll(".menu a")
+  .querySelectorAll("#menu a")
   .forEach((link) => link.addEventListener("click", closeMenu));
 
 // BARRA DI RICERCA

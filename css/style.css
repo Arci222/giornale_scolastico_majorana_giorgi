@@ -1,10 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+}
 :root {
-    --colore_azzurro: #51748c;
-    --colore_arancione: #ef8a04;
-    --colore_rosso: #d0344b;
-    --colore_verde: #0e8a5f;
-    --colore_blu: #2E4256;
-    --colore_giallo: #FFFF66;
+    --colore_azzurro: #4C9ED9;
+    --colore_arancione: #E07A2D;
+    --colore_rosso: #D1495B;
+    --colore_verde: #3D9970;
+    --colore_blu: #22334D;
+    --colore_giallo: #FFF8EE;
 }
 
 table {
@@ -21,13 +25,29 @@ td {
 }
 
 header {
+    display:flex;
     background-color: var(--colore_arancione);
     min-height: 120px;
-    padding-top: 35px;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 35px 20px 0 20px;
+    flex-direction: column;
+    align-items: flex-start
+}
+header a {
+    text-decoration: none;
+    color: black
+}
+header h1 {
+    margin-bottom: 10px
 }
 
+header ul {
+    display: flex;
+    width: 100%;
+    margin:8px;
+}
+header a:hover {
+    text-decoration: underline;
+}
 h1 {
     font-family:'Trebuchet MS';
 }
@@ -39,8 +59,7 @@ h2 {
 ul {
     list-style: none;
     justify-content: space-between;
-    margin-left: 30px;
-    margin-right: 30px;
+    margin: 0 30px 0 30px;
 }
 
 .inline {
@@ -48,7 +67,7 @@ ul {
 }
 
 main {
-    padding:10px;
+    padding: 10px 10px 0 10px;
     background-color: var(--colore_blu);
     color: var(--colore_giallo);
 }
@@ -58,18 +77,25 @@ main h1 {
     margin-bottom: 40px;
 }
 
+header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    margin-left: 15px
+}
 main h2 {
-    font-size: 35px;
+    font-size: 34px;
     margin-bottom: 40px;
 }
 
 main p {
     font-size:18px;
-    margin-right: 400px;
+    line-height:30px;
+    margin-right:10%;
 }
 
 main em {
     font-size: 28px;
+    margin-bottom: 16px;
 }
 
 .last_p {
@@ -86,9 +112,72 @@ footer {
 
 footer img {
     width: 50px;
+    transition: ease 0.4s;
+    margin: 0 8px 0 8px;
+}
+footer img:hover {
+    transform: scale(1.2);
+}
+.hamburger {
+    display: none;
+    font-size: 40px;
+    background: none;
+    border: none;
 }
 
-* {
-    margin: 0;
-    padding: 0;
+#sfondoMenu {
+    display: none;
+}
+/* questa qua sotto è una query NON TOCCARLA dice che sotto 700px di larghezza cambia in questo modo gli stili ~Arci*/
+@media (max-width:700px){
+
+    header {
+        flex-direction: row;
+        align-items: center
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    header ul {
+        display: none;
+    }
+
+    #menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 260px;
+        height: 100vh;
+        background: var(--colore_blu);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 100px;
+        z-index: 1000;
+        margin: 0;
+    }
+
+    #menu.open {
+        display: flex;
+    }
+
+    #menu li {
+        display: block;
+        margin: 20px;
+    }
+
+    #menu a {
+        display: block;
+        color: var(--colore_giallo);
+    }
+
+    #sfondoMenu.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.5);
+        z-index: 999;
+    }
 }
