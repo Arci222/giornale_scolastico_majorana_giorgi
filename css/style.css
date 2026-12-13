@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
 }
+
 :root {
     --colore_azzurro: #4C9ED9;
     --colore_arancione: #E07A2D;
@@ -9,6 +10,10 @@
     --colore_verde: #3D9970;
     --colore_blu: #22334D;
     --colore_giallo: #FFF8EE;
+}
+
+body {
+    background-color: var(--colore_verde);
 }
 
 table {
@@ -37,7 +42,9 @@ header a {
     color: black
 }
 header h1 {
-    margin-bottom: 10px
+    margin-bottom: 10px;
+    margin-left: 15px;
+    font-size: 48px;
 }
 
 header ul {
@@ -45,7 +52,9 @@ header ul {
     width: 100%;
     margin:8px;
 }
+
 header a:hover {
+ 
     text-decoration: underline;
 }
 h1 {
@@ -77,11 +86,6 @@ main h1 {
     margin-bottom: 40px;
 }
 
-header h1 {
-    font-size: 48px;
-    margin-bottom: 10px;
-    margin-left: 15px
-}
 main h2 {
     font-size: 34px;
     margin-bottom: 40px;
@@ -102,8 +106,6 @@ main em {
     margin-bottom: 30px;
 }
 
-
-
 footer {
     background-color: var(--colore_verde);
     padding: 20px;
@@ -115,9 +117,11 @@ footer img {
     transition: ease 0.4s;
     margin: 0 8px 0 8px;
 }
+
 footer img:hover {
     transform: scale(1.2);
 }
+
 .hamburger {
     display: none;
     font-size: 40px;
@@ -128,7 +132,8 @@ footer img:hover {
 #sfondoMenu {
     display: none;
 }
-/* questa qua sotto è una query NON TOCCARLA dice che sotto 700px di larghezza cambia in questo modo gli stili ~Arci*/
+
+/* questa qua sotto è una query NON TOCCARE! dice che sotto 700px di larghezza cambia in questo modo gli stili.*/
 @media (max-width:700px){
 
     header {
