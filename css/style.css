@@ -2,7 +2,9 @@
     margin: 0;
     padding: 0;
 }
-
+html {
+    overscroll-behavior-y: none;
+}
 :root {
     --colore_azzurro: #4C9ED9;
     --colore_arancione: #E07A2D;
@@ -14,6 +16,7 @@
 
 body {
     background-color: var(--colore_verde);
+    font-family: 'Trebuchet MS', system-ui, sans-serif;
 }
 
 table {
@@ -54,7 +57,6 @@ header ul {
 }
 
 header a:hover {
- 
     text-decoration: underline;
 }
 h1 {
@@ -63,6 +65,7 @@ h1 {
 
 h2 {
     font-family:'Trebuchet MS';
+    text-transform: uppercase;
 }
 
 ul {
