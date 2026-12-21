@@ -1,20 +1,59 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invio</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        label {
+            text-align: left;
+        }
+    </style>
 </head>
+
 <body>
     <header>
         <h1 style="margin-bottom: 10px;">MG inside</h1>
         <ul style="display: flex;">
-            &nbsp;&nbsp;<li class="inline lista1"><a href="../index.html">Home</a></li><li class="inline lista1"><a href="info.html">Cos'è il giornalino</a></li><li class="inline lista1"><a href="autori.html">Chi siamo</a></li><li class="inline lista1"><a href="edizioni.html">Scarica le varie edizioni</a></li>&nbsp;&nbsp;
+            &nbsp;&nbsp;<li class="inline lista1"><a href="../index.html">Home</a></li>
+            <li class="inline lista1"><a href="info.html">Cos'è il giornalino</a></li>
+            <li class="inline lista1"><a href="autori.html">Chi siamo</a></li>
+            <li class="inline lista1"><a href="edizioni.html">Scarica le varie edizioni</a></li>&nbsp;&nbsp;
         </ul>
     </header>
     <main>
-
+        <h1>Mandaci un idea, bozza o articolo!</h1>
+        <form action="invio.php" method="POST">
+            <div>
+                <label for="input_tipo">Sezione articolo</label><br>
+                <select name="tipo" id="selettore">
+                    <option value=""></option>
+                    <option value="attualità">Attualità</option>
+                    <option value="sport">Sport</option>
+                    <option value="scienze">Scienze</option>
+                    <option value="curiosità">Curiosità</option>
+                    <option value="film">Film</option>
+                    <option value="libri">Libri</option>
+                    <option value="musica">Musica</option>
+                    <option value="videogiochi">Videogiochi</option>
+                    <option value="extra">Extra</option>
+                </select>
+                <option value=""></option>
+                <label for="input_nome">Nome (o pseudonimo):</label>
+                <input id="input_nome" type="text" name="nome" placeholder="Es:Mario">
+                <label for="input_cognome">Cognome:</label>
+                <input id="input_cognome" type="text" name="cognome" placeholder="Es:Bianchi">
+                <label for="input_classe">Classe (se si è un professore inserire prof al posto di classe nella
+                    casella):</label>
+                <input id="input_classe" type="text" name="classe" placeholder="Es:1AST">
+                <label for="textarea">Inserisci il tuo articolo, bozza o idea qui sotto:</label>
+                <textarea id="input_messaggi" name="messaggio" maxlength="7000"
+                    placeholder="Inserisci qui il testo, battute (caratteri e spazi totali) massime=7000"></textarea><br>
+                <button type="submit">INVIA</button>
+            </div>
+        </form>
     </main>
     <footer>
         <h1>MG inside</h1>
@@ -24,4 +63,5 @@
     </footer>
     <script src="../js/script.js"></script>
 </body>
+
 </html>

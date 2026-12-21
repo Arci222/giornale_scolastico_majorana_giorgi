@@ -94,6 +94,35 @@ main h2 {
     margin-bottom: 40px;
 }
 
+/* invio idee, bozze e articoli */
+form {
+    text-align: center;
+}
+
+#input_nome{
+    width: 96%;
+    min-width: 200px;
+}
+
+#input_cognome{
+    width: 96%;
+    min-width: 200px;
+}
+
+#input_classe {
+    width: 96%;
+    min-width: 200px;
+}
+
+#input_messaggi{
+    box-sizing: border-box;
+    field-sizing: content;
+    width: 96.5%;
+    min-width: 200px;
+    min-height: 300px;
+    margin-bottom: 50px;
+}
+
 main p {
     font-size:18px;
     line-height:30px;
