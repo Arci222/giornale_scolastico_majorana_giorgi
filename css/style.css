@@ -123,6 +123,30 @@ form {
     margin-bottom: 50px;
 }
 
+#selettore {
+    width: 96%;
+    min-width: 200px;
+}
+
+form label {
+    display: block;
+    width: 96%;
+    min-width: 200px;
+    margin: 14px auto 6px auto;
+    text-align: left;
+}
+
+form select,
+form input,
+form textarea {
+    display: block;
+    margin: 0 auto;
+}
+
+button {
+    margin-bottom: 20px;
+}
+
 main p {
     font-size:18px;
     line-height:30px;

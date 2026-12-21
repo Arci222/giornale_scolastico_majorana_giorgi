@@ -7,9 +7,7 @@
     <title>Invio</title>
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        label {
-            text-align: left;
-        }
+        
     </style>
 </head>
 
@@ -25,7 +23,7 @@
     </header>
     <main>
         <h1>Mandaci un idea, bozza o articolo!</h1>
-        <form action="invio.php" method="POST">
+        <form>
             <div>
                 <label for="input_tipo">Sezione articolo</label><br>
                 <select name="tipo" id="selettore">
@@ -40,7 +38,6 @@
                     <option value="videogiochi">Videogiochi</option>
                     <option value="extra">Extra</option>
                 </select>
-                <option value=""></option>
                 <label for="input_nome">Nome (o pseudonimo):</label>
                 <input id="input_nome" type="text" name="nome" placeholder="Es:Mario">
                 <label for="input_cognome">Cognome:</label>
@@ -50,7 +47,7 @@
                 <input id="input_classe" type="text" name="classe" placeholder="Es:1AST">
                 <label for="textarea">Inserisci il tuo articolo, bozza o idea qui sotto:</label>
                 <textarea id="input_messaggi" name="messaggio" maxlength="7000"
-                    placeholder="Inserisci qui il testo, battute (caratteri e spazi totali) massime=7000"></textarea><br>
+                    placeholder="Inserisci qui il testo, battute (caratteri e spazi totali) massime=7000"></textarea>
                 <button type="submit">INVIA</button>
             </div>
         </form>
@@ -62,6 +59,37 @@
         <a href="mailto:mg.inside.genova@gmail.com"><img src="../immagini/Email.png" alt="Immagine logo email"></a>
     </footer>
     <script src="../js/script.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", () => {
+            const form = document.querySelector("form");
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                // Recupero dei valori dal form
+                const tipo = document.getElementById("selettore").value;
+                const nome = document.getElementById("input_nome").value.trim();
+                const cognome = document.getElementById("input_cognome").value.trim();
+                const classe = document.getElementById("input_classe").value.trim();
+                const messaggio = document.getElementById("input_messaggi").value.trim();
+
+                // Destinatario e oggetto ("Nome Cognome Classe - sezione")
+                const destinatario = "mg.inside.genova@gmail.com";
+                const oggetto = `${nome} ${cognome} ${classe} - ${tipo}`;
+
+                // Corpo della mail composto solo dal testo della textarea
+                const corpo = messaggio;
+
+                // Creazione dell'URL di composizione di Gmail
+                const gmailUrl =
+                    "https://mail.google.com/mail/?view=cm&fs=1" +
+                    `&to=${encodeURIComponent(destinatario)}` +
+                    `&su=${encodeURIComponent(oggetto)}` +
+                    `&body=${encodeURIComponent(corpo)}`;
+
+                // Apre la schermata di composizione di Gmail in una nuova scheda
+                window.open(gmailUrl, "_blank");
+            });
+        });</script>
 </body>
 
 </html>
